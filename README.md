@@ -19,12 +19,16 @@
 </p>
 
 <p>
+  <a href="https://zalzdarkent.github.io/kinetix-skill/">
+    <img src="https://img.shields.io/badge/Live%20Demo-KINETIX%20Showcase-FF4B4B?style=for-the-badge&logo=vite&logoColor=FFFFFF" alt="Live Demo" />
+  </a>
   <a href="https://saweria.co/zalzdarkent">
     <img src="https://img.shields.io/badge/Saweria-FAAD14?style=for-the-badge&logo=ko-fi&logoColor=000000" alt="Support on Saweria" />
   </a>
 </p>
 
 <p>
+  <a href="https://zalzdarkent.github.io/kinetix-skill/">Live Demo</a> &bull;
   <a href="#-live-motion-showcase">Showcase</a> &bull;
   <a href="#-quick-install">Quick Install</a>
 </p>
