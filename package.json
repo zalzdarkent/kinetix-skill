@@ -1,0 +1,23 @@
+{
+  "name": "kinetix-skill",
+  "version": "0.1.0",
+  "description": "Unofficial community Agent Skills, verified API references, and zero-dependency CLI scripts for Anime.js v5 and Anime.js Editor (@animatorkit/editor).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/self-test.mjs"
+  },
+  "keywords": [
+    "agent-skills",
+    "animejs",
+    "animejs-v5",
+    "animejs-editor",
+    "animatorkit",
+    "motion-design",
+    "web-animation"
+  ]
+}
