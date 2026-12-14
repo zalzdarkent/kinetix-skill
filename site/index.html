@@ -3,403 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080B12" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23080B12'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23FF4B4B'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23F5B700'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
-  <title>KINETIX — Anime.js v5 &amp; Editor Live Showcase</title>
-  <meta name="description" content="Interactive Dark Kinetic Studio landing page powered 100% by Anime.js v5 and authored with kinetix-skill (kinetix-motion & kinetix-editor)." />
+  <meta name="theme-color" content="#07090F" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090F'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23FF4B4B'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23F5B700'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <title>KINETIX — Anime.js v5 Kinetic Exhibition</title>
+  <meta name="description" content="Sculptural SVG morphing, scroll-pinned choreography, and spring physics powered 100% by Anime.js v5 & kinetix-skill." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
-  <!-- Pointer reticle driven by createAnimatable() -->
+  <!-- Magnetic pointer reticle (createAnimatable) -->
   <div class="kx-reticle" aria-hidden="true"></div>
 
-  <!-- Top Navigation -->
+  <!-- Minimal Floating Navigation -->
   <header class="kx-header">
-    <div class="kx-container kx-header-inner">
-      <a href="#top" class="kx-brand">
-        <span class="kx-brand-dot" aria-hidden="true"></span>
-        <span>kinetix<span class="kx-accent">-</span>skill</span>
-        <span class="kx-ver tabular-nums">v0.1.0</span>
+    <div class="kx-wrap kx-header-inner">
+      <a href="#hero" class="kx-brand">
+        <span class="kx-brand-mark" aria-hidden="true"></span>
+        <span>KINETIX</span>
+        <span class="kx-ver tabular-nums">v0.1</span>
       </a>
-      <nav class="kx-nav" aria-label="Primary sections">
-        <a href="#stagger">01 Stagger</a>
-        <a href="#svg-lab">02 SVG</a>
-        <a href="#layout-lab">03 Layout</a>
-        <a href="#scroll-lab">04 Scroll</a>
-        <a href="#physics-lab">05 Physics</a>
+      <nav class="kx-nav" aria-label="Exhibition chapters">
+        <a href="#scroll-theater">01 SCROLL</a>
+        <a href="#morph-bench">02 MORPH</a>
+        <a href="#wave-field">03 FIELD</a>
+        <a href="#physics-dock">04 GRAVITY</a>
       </nav>
       <div class="kx-header-actions">
-        <a class="kx-btn kx-btn--ghost" href="https://github.com/zalzdarkent/kinetix-skill" target="_blank" rel="noreferrer">GitHub</a>
-        <a class="kx-btn kx-btn--gold" href="https://saweria.co/zalzdarkent" target="_blank" rel="noreferrer">Saweria</a>
+        <a class="kx-pill-link" href="https://github.com/zalzdarkent/kinetix-skill" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="kx-pill-link kx-pill-link--gold" href="https://saweria.co/zalzdarkent" target="_blank" rel="noreferrer">Saweria</a>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- SECTION 1: HERO — Final Result Squash-and-Stretch + splitText -->
+  <main>
+    <!-- EXHIBITION 00: FULL-VIEWPORT HERO WITH 3-LAYER SCULPTURAL SVG MORPH ENGINE -->
     <section class="kx-hero" id="hero">
-      <div class="kx-hero-blueprint" aria-hidden="true">
-        <svg viewBox="0 0 1120 540" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect class="hero-bp-frame" x="24" y="24" width="1072" height="492" rx="8" stroke="rgba(255,255,255,0.09)" stroke-width="1" />
-          <line class="hero-bp-axis" x1="24" y1="108" x2="1096" y2="108" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-          <line class="hero-bp-axis" x1="24" y1="432" x2="1096" y2="432" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
-          <line class="hero-bp-axis" x1="280" y1="24" x2="280" y2="516" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
-          <line class="hero-bp-axis" x1="840" y1="24" x2="840" y2="516" stroke="rgba(255,255,255,0.04)" stroke-width="1" />
-          <path class="hero-bp-corner" d="M24 52V24H52" stroke="#F5B700" stroke-width="2" />
-          <path class="hero-bp-corner" d="M1068 24H1096V52" stroke="#F5B700" stroke-width="2" />
-          <path class="hero-bp-corner" d="M24 488V516H52" stroke="#F5B700" stroke-width="2" />
-          <path class="hero-bp-corner" d="M1068 516H1096V488" stroke="#F5B700" stroke-width="2" />
+      <!-- 3-Layer Sculptural Morph Totem (640x640, morphs continuously & interactively) -->
+      <div class="kx-hero-totem" aria-hidden="true">
+        <svg class="kx-totem-svg" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Precision drafting rings -->
+          <circle class="hero-bp-ring" cx="320" cy="320" r="286" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 8" />
+          <circle class="hero-bp-ring" cx="320" cy="320" r="228" stroke="rgba(56,189,248,0.09)" stroke-width="1" />
+          <path class="hero-bp-tick" d="M320 18V46M320 594V622M18 320H46M594 320H622" stroke="rgba(245,183,0,0.45)" stroke-width="1.5" />
+
+          <!-- Orbiting precision track for motionPath satellites -->
+          <path id="heroOrbitPath" d="M320 66 A254 254 0 1 1 319.9 66 Z" stroke="none" fill="none" />
+
+          <!-- Active 3-layer morphing paths -->
+          <g class="hero-morph-spin-outer">
+            <path
+              id="heroMorphOuter"
+              d="M320 96 C412 96 472 138 512 208 C552 278 552 362 512 432 C472 502 412 544 320 544 C228 544 168 502 128 432 C88 362 88 278 128 208 C168 138 228 96 320 96 Z"
+              fill="rgba(56, 189, 248, 0.045)"
+              stroke="rgba(56, 189, 248, 0.42)"
+              stroke-width="1.6"
+            />
+          </g>
+          <g class="hero-morph-spin-mid">
+            <path
+              id="heroMorphMid"
+              d="M320 144 C394 144 456 176 482 238 C508 300 492 380 444 434 C396 488 352 496 320 496 C288 496 244 488 196 434 C148 380 132 300 158 238 C184 176 246 144 320 144 Z"
+              fill="rgba(245, 183, 0, 0.04)"
+              stroke="rgba(245, 183, 0, 0.45)"
+              stroke-width="1.4"
+            />
+          </g>
+          <g class="hero-morph-spin-inner">
+            <path
+              id="heroMorphInner"
+              d="M320 206 C378 206 434 262 434 320 C434 378 378 434 320 434 C262 434 206 378 206 320 C206 262 262 206 320 206 Z"
+              fill="rgba(255, 75, 75, 0.07)"
+              stroke="rgba(255, 75, 75, 0.58)"
+              stroke-width="1.6"
+            />
+          </g>
+
+          <!-- Orbiting satellite on heroOrbitPath -->
+          <g class="hero-satellite">
+            <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#FF4B4B" />
+          </g>
+
+          <!-- Hidden Hero Morph Targets: 0=ORBIT, 1=STAR, 2=WAVE, 3=PRISM -->
+          <!-- OUTER targets -->
+          <path id="hOuter0" style="display:none" d="M320 96 C412 96 472 138 512 208 C552 278 552 362 512 432 C472 502 412 544 320 544 C228 544 168 502 128 432 C88 362 88 278 128 208 C168 138 228 96 320 96 Z" />
+          <path id="hOuter1" style="display:none" d="M320 68 L368 204 L512 128 L436 272 L572 320 L436 368 L512 512 L368 436 L320 572 L272 436 L128 512 L204 368 L68 320 L204 272 L128 128 L272 204 Z" />
+          <path id="hOuter2" style="display:none" d="M320 112 C428 62 558 148 532 258 C506 368 576 462 466 518 C356 574 284 574 174 518 C64 462 134 368 108 258 C82 148 212 62 320 112 Z" />
+          <path id="hOuter3" style="display:none" d="M320 64 L528 176 L568 320 L528 464 L320 576 L112 464 L72 320 L112 176 Z" />
+
+          <!-- MID targets -->
+          <path id="hMid0" style="display:none" d="M320 144 C394 144 456 176 482 238 C508 300 492 380 444 434 C396 488 352 496 320 496 C288 496 244 488 196 434 C148 380 132 300 158 238 C184 176 246 144 320 144 Z" />
+          <path id="hMid1" style="display:none" d="M320 116 L354 236 L474 202 L404 304 L524 320 L404 336 L474 438 L354 404 L320 524 L286 404 L166 438 L236 336 L116 320 L236 304 L166 202 L286 236 Z" />
+          <path id="hMid2" style="display:none" d="M320 154 C408 118 486 196 464 286 C442 376 486 444 398 476 C310 508 330 508 242 476 C154 444 198 376 176 286 C154 196 232 118 320 154 Z" />
+          <path id="hMid3" style="display:none" d="M320 118 L488 220 L488 420 L320 522 L152 420 L152 220 Z" />
+
+          <!-- INNER targets -->
+          <path id="hInner0" style="display:none" d="M320 206 C378 206 434 262 434 320 C434 378 378 434 320 434 C262 434 206 378 206 320 C206 262 262 206 320 206 Z" />
+          <path id="hInner1" style="display:none" d="M320 176 L352 288 L464 320 L352 352 L320 464 L288 352 L176 320 L288 288 Z" />
+          <path id="hInner2" style="display:none" d="M320 210 C384 184 444 252 420 320 C396 388 444 430 320 430 C196 430 244 388 220 320 C196 252 256 184 320 210 Z" />
+          <path id="hInner3" style="display:none" d="M320 184 L444 320 L320 456 L196 320 Z" />
         </svg>
       </div>
 
-      <div class="kx-container kx-hero-stage">
-        <div class="kx-eyebrow hero-meta">
-          <span class="kx-pulse-sq" aria-hidden="true"></span>
-          <span>100% ANIME.JS V5 &middot; BUILT WITH KINETIX-MOTION &amp; KINETIX-EDITOR</span>
+      <div class="kx-wrap kx-hero-fg">
+        <div class="kx-micro-tag hero-meta">
+          <span class="kx-dot-red" aria-hidden="true"></span>
+          <span>ANIME.JS V5 &middot; KINETIX ENGINE</span>
         </div>
 
-        <!-- Final Result style SVG wordmark (every letter squashes & stretches individually) -->
+        <!-- Final Result Squash-and-Stretch Wordmark -->
         <div class="kx-logo-stage">
           <svg class="kx-logo-svg" viewBox="0 0 436 96" fill="none" role="img" aria-label="KINETIX">
-            <!-- K -->
-            <g class="hero-letter" fill="#F8FAFC">
-              <path d="M22 72V22H34V44L54 22H69L48 45L71 72H56L39 51L34 56V72H22Z" />
-            </g>
-            <!-- I -->
-            <g class="hero-letter" fill="#F8FAFC">
-              <rect x="82" y="22" width="12" height="50" rx="2" />
-            </g>
-            <!-- N -->
-            <g class="hero-letter" fill="#F8FAFC">
-              <path d="M109 72V22H121L144 53V22H156V72H144L121 41V72H109Z" />
-            </g>
-            <!-- E -->
-            <g class="hero-letter" fill="#F8FAFC">
-              <path d="M172 72V22H210V32H184V42H207V52H184V62H211V72H172Z" />
-            </g>
-            <!-- T -->
-            <g class="hero-letter" fill="#F8FAFC">
-              <path d="M220 32V22H264V32H248V72H236V32H220Z" />
-            </g>
-            <!-- I (center impact squish target under jumping red cube) -->
-            <g class="hero-letter hero-letter-center" fill="#38BDF8">
-              <rect x="276" y="34" width="12" height="38" rx="2" />
-            </g>
-            <!-- X -->
-            <g class="hero-letter" fill="#F5B700">
-              <path d="M302 72L322 46L303 22H317L329 38L341 22H355L336 46L356 72H342L329 55L316 72H302Z" />
-            </g>
-            <!-- . -->
-            <g class="hero-letter" fill="#FF4B4B">
-              <rect x="368" y="60" width="12" height="12" rx="2.5" />
-            </g>
-
-            <!-- Jumping coral-red cube over the cyan I -->
+            <g class="hero-letter" fill="#F8FAFC"><path d="M22 72V22H34V44L54 22H69L48 45L71 72H56L39 51L34 56V72H22Z" /></g>
+            <g class="hero-letter" fill="#F8FAFC"><rect x="82" y="22" width="12" height="50" rx="2" /></g>
+            <g class="hero-letter" fill="#F8FAFC"><path d="M109 72V22H121L144 53V22H156V72H144L121 41V72H109Z" /></g>
+            <g class="hero-letter" fill="#F8FAFC"><path d="M172 72V22H210V32H184V42H207V52H184V62H211V72H172Z" /></g>
+            <g class="hero-letter" fill="#F8FAFC"><path d="M220 32V22H264V32H248V72H236V32H220Z" /></g>
+            <g class="hero-letter hero-letter-center" fill="#38BDF8"><rect x="276" y="34" width="12" height="38" rx="2" /></g>
+            <g class="hero-letter" fill="#F5B700"><path d="M302 72L322 46L303 22H317L329 38L341 22H355L336 46L356 72H342L329 55L316 72H302Z" /></g>
+            <g class="hero-letter" fill="#FF4B4B"><rect x="368" y="60" width="12" height="12" rx="2.5" /></g>
             <rect class="hero-cube" x="276" y="16" width="12" height="12" rx="2.2" fill="#FF4B4B" />
-
-            <!-- Kinetic cyan swoosh -->
             <path class="hero-swoosh" d="M22 85Q204 75 408 83L398 77M408 83L399 89" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
 
-        <p class="kx-hero-lead hero-lead-text">
-          Production web motion choreography powered exclusively by Anime.js v5—audited, scrubbable, and save-ready in Anime.js Editor.
-        </p>
-
-        <div class="kx-hero-actions hero-cta-group">
-          <button type="button" class="kx-btn kx-btn--primary" id="replayHeroBtn">
-            <span>&#9654;</span> Replay Choreography
-          </button>
-          <button type="button" class="kx-btn kx-btn--surface" id="copyInstallBtn" data-cmd="npx skills add zalzdarkent/kinetix-skill">
-            <code>npx skills add zalzdarkent/kinetix-skill</code>
-            <span class="kx-copy-badge" id="copyInstallLabel">Copy</span>
-          </button>
-        </div>
-
-        <div class="kx-hero-metrics">
-          <div class="kx-metric hero-metric-item">
-            <span class="kx-metric-val tabular-nums">6</span>
-            <span class="kx-metric-lbl">Live v5 Modules</span>
-          </div>
-          <div class="kx-metric hero-metric-item">
-            <span class="kx-metric-val tabular-nums">60fps</span>
-            <span class="kx-metric-lbl">Compositor Only</span>
-          </div>
-          <div class="kx-metric hero-metric-item">
-            <span class="kx-metric-val tabular-nums">0</span>
-            <span class="kx-metric-lbl">Audit Errors</span>
-          </div>
-          <div class="kx-metric hero-metric-item">
-            <span class="kx-metric-val">SAVE</span>
-            <span class="kx-metric-lbl">Editor Ready</span>
-          </div>
+        <!-- Minimal Morph Shape Switcher (Zero Paragraphs) -->
+        <div class="kx-morph-dock hero-cta-group" role="group" aria-label="Morph totem shapes">
+          <button type="button" class="kx-seg is-active" data-hero-morph="0">01 ORBIT</button>
+          <button type="button" class="kx-seg" data-hero-morph="1">02 STAR</button>
+          <button type="button" class="kx-seg" data-hero-morph="2">03 WAVE</button>
+          <button type="button" class="kx-seg" data-hero-morph="3">04 PRISM</button>
+          <span class="kx-seg-sep" aria-hidden="true"></span>
+          <button type="button" class="kx-seg kx-seg--icon" id="replayHeroBtn" title="Replay Hero Choreography" aria-label="Replay Hero Choreography">&#8635;</button>
         </div>
       </div>
+
+      <a href="#scroll-theater" class="kx-scroll-cue" aria-label="Scroll to kinetic theater">
+        <span class="kx-mono">SCROLL</span>
+        <span class="kx-scroll-line" aria-hidden="true"></span>
+      </a>
     </section>
 
-    <!-- SECTION 2: STAGGER GRID LAB -->
-    <section class="kx-section" id="stagger">
-      <div class="kx-container">
-        <div class="kx-section-head">
-          <div>
-            <span class="kx-tag">01 // STAGGER() MATRIX</span>
-            <h2>Spatial Ripple &amp; Grid Distribution</h2>
-            <p>Click any cell to fire a radial <code>stagger(38, &#123; grid: [9, 5], from &#125;)</code> wave across 45 compositor tiles.</p>
-          </div>
-          <div class="kx-btn-group">
-            <button type="button" class="kx-chip-btn" data-stagger-preset="center">From Center</button>
-            <button type="button" class="kx-chip-btn" data-stagger-preset="first">From First</button>
-            <button type="button" class="kx-chip-btn" data-stagger-preset="last">From Last</button>
-          </div>
-        </div>
-
-        <div class="kx-panel kx-stagger-panel">
-          <div class="kx-stagger-grid" id="staggerGrid" role="group" aria-label="Interactive stagger grid"></div>
-          <div class="kx-panel-foot">
-            <span class="kx-mono">API: <code>animate('.kx-cell', &#123; scale, rotate, delay: stagger(38, &#123; grid: [9, 5], from &#125;) &#125;)</code></span>
-            <span class="kx-mono kx-status-cyan tabular-nums" id="staggerOriginReadout">ORIGIN: CENTER (22)</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: SVG MOTION LAB (createDrawable + morphTo + createMotionPath) -->
-    <section class="kx-section" id="svg-lab">
-      <div class="kx-container">
-        <div class="kx-section-head">
-          <div>
-            <span class="kx-tag">02 // SVG ENGINE</span>
-            <h2>Drawable Traces, Path Morph &amp; Motion Path</h2>
-            <p>True vector choreography using <code>svg.createDrawable()</code>, <code>svg.morphTo()</code>, and <code>...svg.createMotionPath()</code>.</p>
-          </div>
-        </div>
-
-        <div class="kx-two-col">
-          <!-- Morph + Blueprint Draw -->
-          <div class="kx-panel">
-            <div class="kx-panel-head">
-              <span class="kx-mono">DRAWABLE + MORPH</span>
-              <div class="kx-btn-group">
-                <button type="button" class="kx-chip-btn" id="morphNextBtn">Morph Shape</button>
-                <button type="button" class="kx-chip-btn" id="traceReplayBtn">Retrace</button>
+    <!-- EXHIBITION 01: STICKY SCROLL-DRIVEN MORPH THEATER (300vh RUNWAY) -->
+    <section class="kx-scroll-theater" id="scroll-theater">
+      <div class="kx-sticky-stage">
+        <div class="kx-wrap kx-theater-grid">
+          <!-- Left: Giant Kinetic Chapter Counter + 1-Word Morphing Titles -->
+          <div class="kx-theater-meta">
+            <span class="kx-tag">01 // ONSCROLL() MORPH</span>
+            <div class="kx-chapter-window" aria-hidden="true">
+              <div class="kx-chapter-reel">
+                <span>01</span>
+                <span>02</span>
+                <span>03</span>
               </div>
             </div>
-            <div class="kx-svg-stage">
-              <svg viewBox="0 0 360 220" fill="none" class="kx-lab-svg" aria-label="SVG morph and line draw demo">
-                <rect class="lab-trace-line" x="18" y="18" width="324" height="184" rx="10" stroke="rgba(148,163,184,0.22)" stroke-width="1" />
-                <line class="lab-trace-line" x1="180" y1="18" x2="180" y2="202" stroke="rgba(148,163,184,0.14)" stroke-width="1" />
-                <line class="lab-trace-line" x1="18" y1="110" x2="342" y2="110" stroke="rgba(148,163,184,0.14)" stroke-width="1" />
-                <circle class="lab-trace-line" cx="180" cy="110" r="76" stroke="rgba(56,189,248,0.28)" stroke-width="1.2" />
+            <div class="kx-word-window">
+              <div class="kx-word-reel">
+                <span>FORM</span>
+                <span>TENSION</span>
+                <span>CRYSTAL</span>
+              </div>
+            </div>
+            <div class="kx-scroll-telemetry">
+              <span class="kx-mono">SYNC: 0.85</span>
+              <span class="kx-mono kx-status-gold tabular-nums" id="scrollPctReadout">000%</span>
+            </div>
+            <div class="kx-h-rail" aria-hidden="true">
+              <span class="kx-h-rail-fill"></span>
+            </div>
+          </div>
 
-                <!-- Active morphing polygon -->
-                <polygon
-                  id="morphActive"
-                  points="180,46 235,78 235,142 180,174 125,142 125,78"
-                  fill="rgba(255,75,75,0.16)"
+          <!-- Center/Right: Giant Scroll-Linked Multi-Stage Morphing Sculpture -->
+          <div class="kx-theater-canvas">
+            <svg class="kx-theater-svg" viewBox="0 0 560 560" fill="none" aria-label="Scroll-driven morphing sculpture">
+              <!-- Outer dial rotates 0 -> 360deg with scroll -->
+              <g class="scroll-dial-outer">
+                <circle cx="280" cy="280" r="248" stroke="rgba(148,163,184,0.16)" stroke-width="1" stroke-dasharray="3 9" />
+                <path d="M280 18V38M280 522V542M18 280H38M522 280H542" stroke="#F5B700" stroke-width="2" />
+              </g>
+
+              <!-- Counter-rotating architectural arc drawn on scroll -->
+              <g class="scroll-dial-inner">
+                <circle class="scroll-arc-draw" cx="280" cy="280" r="204" stroke="rgba(56,189,248,0.45)" stroke-width="1.6" />
+              </g>
+
+              <!-- Primary Scroll-Morphing Vessel (Circle -> Star -> Knot -> Diamond) -->
+              <path
+                id="scrollMorphPrimary"
+                d="M280 96 C382 96 464 178 464 280 C464 382 382 464 280 464 C178 464 96 382 96 280 C96 178 178 96 280 96 Z"
+                fill="rgba(56, 189, 248, 0.1)"
+                stroke="#38BDF8"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+
+              <!-- Secondary Inner Core (Morphs in counter-phase!) -->
+              <path
+                id="scrollMorphCore"
+                d="M280 176 C338 176 384 222 384 280 C384 338 338 384 280 384 C222 384 176 338 176 280 C176 222 222 176 280 176 Z"
+                fill="rgba(255, 75, 75, 0.14)"
+                stroke="#FF4B4B"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+
+              <!-- Crosshair lock lines -->
+              <line class="scroll-cross-x" x1="72" y1="280" x2="488" y2="280" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+              <line class="scroll-cross-y" x1="280" y1="72" x2="280" y2="488" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+              <!-- Hidden Scroll Morph Targets -->
+              <path id="sPrim1" style="display:none" d="M280 76 L326 200 L456 154 L360 280 L456 406 L326 360 L280 484 L234 360 L104 406 L200 280 L104 154 L234 200 Z" />
+              <path id="sPrim2" style="display:none" d="M280 124 C396 64 494 172 446 280 C398 388 494 496 280 436 C66 496 162 388 114 280 C66 172 164 64 280 124 Z" />
+              <path id="sPrim3" style="display:none" d="M280 70 L470 280 L280 490 L90 280 Z" />
+
+              <path id="sCore1" style="display:none" d="M280 144 L318 242 L416 280 L318 318 L280 416 L242 318 L144 280 L242 242 Z" />
+              <path id="sCore2" style="display:none" d="M280 186 C356 156 404 228 378 280 C352 332 404 404 280 374 C156 404 208 332 182 280 C156 228 204 156 280 186 Z" />
+              <path id="sCore3" style="display:none" d="M188 188 L372 188 L372 372 L188 372 Z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXHIBITION 02: DUAL SCULPTURAL MORPH & INFINITY ACCELERATOR -->
+    <section class="kx-section" id="morph-bench">
+      <div class="kx-wrap">
+        <div class="kx-bar-head">
+          <span class="kx-tag">02 // MORPH &amp; MOTION PATH</span>
+          <h2>Vector Sculptures</h2>
+        </div>
+
+        <div class="kx-split-bench">
+          <!-- Left: Multi-Layer Liquid Emblem Morph -->
+          <div class="kx-stage-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-red" id="emblemStateLabel">01 / HEX</span>
+              <div class="kx-seg-mini">
+                <button type="button" class="kx-chip is-active" data-emblem="0">HEX</button>
+                <button type="button" class="kx-chip" data-emblem="1">NOVA</button>
+                <button type="button" class="kx-chip" data-emblem="2">BLOOM</button>
+                <button type="button" class="kx-chip" data-emblem="3">CORE</button>
+              </div>
+            </div>
+            <div class="kx-canvas-pad" id="emblemStage" role="button" tabindex="0" aria-label="Click to morph vector sculpture">
+              <svg viewBox="0 0 400 280" fill="none" class="kx-bench-svg">
+                <rect class="bench-trace" x="24" y="20" width="352" height="240" rx="12" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
+                <circle class="bench-trace" cx="200" cy="140" r="96" stroke="rgba(56,189,248,0.22)" stroke-width="1" />
+                <!-- Outer wireframe morph -->
+                <path
+                  id="emblemOuter"
+                  d="M200 44 L283 92 L283 188 L200 236 L117 188 L117 92 Z"
+                  fill="rgba(255, 75, 75, 0.08)"
                   stroke="#FF4B4B"
-                  stroke-width="2.5"
+                  stroke-width="2.2"
                   stroke-linejoin="round"
                 />
-                <!-- Hidden target shapes for svg.morphTo() -->
-                <polygon id="morphShape0" points="180,46 235,78 235,142 180,174 125,142 125,78" style="display:none" />
-                <polygon id="morphShape1" points="180,42 199,84 244,90 211,122 219,167 180,145" style="display:none" />
-                <polygon id="morphShape2" points="180,40 248,110 214,144 180,178 146,144 112,110" style="display:none" />
-                <polygon id="morphShape3" points="130,54 230,54 246,110 214,168 146,168 114,110" style="display:none" />
+                <!-- Inner core morph -->
+                <path
+                  id="emblemInner"
+                  d="M200 84 L248 112 L248 168 L200 196 L152 168 L152 112 Z"
+                  fill="rgba(245, 183, 0, 0.14)"
+                  stroke="#F5B700"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <!-- Hidden Outer Targets -->
+                <path id="eOut0" style="display:none" d="M200 44 L283 92 L283 188 L200 236 L117 188 L117 92 Z" />
+                <path id="eOut1" style="display:none" d="M200 34 L228 104 L302 98 L244 146 L276 218 L200 182 L124 218 L156 146 L98 98 L172 104 Z" />
+                <path id="eOut2" style="display:none" d="M200 54 C264 26 318 86 284 140 C318 194 264 254 200 226 C136 254 82 194 116 140 C82 86 136 26 200 54 Z" />
+                <path id="eOut3" style="display:none" d="M200 38 L306 140 L200 242 L94 140 Z" />
+                <!-- Hidden Inner Targets -->
+                <path id="eIn0" style="display:none" d="M200 84 L248 112 L248 168 L200 196 L152 168 L152 112 Z" />
+                <path id="eIn1" style="display:none" d="M200 76 L218 122 L266 140 L218 158 L200 204 L182 158 L134 140 L182 122 Z" />
+                <path id="eIn2" style="display:none" d="M200 94 C238 78 262 116 246 140 C262 164 238 202 200 186 C162 202 138 164 154 140 C138 116 162 78 200 94 Z" />
+                <path id="eIn3" style="display:none" d="M158 98 L242 98 L242 182 L158 182 Z" />
               </svg>
-            </div>
-            <div class="kx-panel-foot">
-              <span class="kx-mono">SHAPE: <strong id="morphShapeLabel">HEXAGON</strong></span>
-              <span class="kx-mono kx-status-gold">svg.morphTo()</span>
             </div>
           </div>
 
-          <!-- Motion Path -->
-          <div class="kx-panel">
-            <div class="kx-panel-head">
-              <span class="kx-mono">ORBITAL MOTION PATH</span>
-              <div class="kx-btn-group">
-                <button type="button" class="kx-chip-btn is-active" id="orbitToggleBtn">Pause</button>
-                <button type="button" class="kx-chip-btn" id="orbitReverseBtn">Reverse</button>
+          <!-- Right: Dual-Shuttle Infinity Accelerator -->
+          <div class="kx-stage-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-cyan">INFINITY PATH</span>
+              <div class="kx-seg-mini">
+                <button type="button" class="kx-chip" data-orbit-speed="0.5">0.5&times;</button>
+                <button type="button" class="kx-chip is-active" data-orbit-speed="1">1&times;</button>
+                <button type="button" class="kx-chip" data-orbit-speed="2.5">2.5&times;</button>
+                <button type="button" class="kx-chip" id="orbitReverseBtn">&#8644;</button>
               </div>
             </div>
-            <div class="kx-svg-stage">
-              <svg viewBox="0 0 360 220" fill="none" class="kx-lab-svg" aria-label="SVG motion path demo">
+            <div class="kx-canvas-pad">
+              <svg viewBox="0 0 400 280" fill="none" class="kx-bench-svg">
                 <path
                   id="orbitRoute"
-                  class="lab-orbit-track"
-                  d="M 180 110 C 232 34, 326 42, 326 110 C 326 178, 232 186, 180 110 C 128 34, 34 42, 34 110 C 34 178, 128 186, 180 110 Z"
-                  stroke="rgba(56,189,248,0.38)"
+                  class="orbit-rail-draw"
+                  d="M200 140 C258 46, 366 58, 366 140 C366 222, 258 234, 200 140 C142 46, 34 58, 34 140 C34 222, 142 234, 200 140 Z"
+                  stroke="rgba(56,189,248,0.42)"
                   stroke-width="2"
                 />
-                <circle cx="94" cy="110" r="4" fill="#F5B700" />
-                <circle cx="266" cy="110" r="4" fill="#F5B700" />
-                <g class="lab-orbit-shuttle">
-                  <polygon points="12,0 -8,-7 -4,0 -8,7" fill="#FF4B4B" stroke="#F8FAFC" stroke-width="1.2" />
+                <circle cx="106" cy="140" r="4" fill="#F5B700" />
+                <circle cx="294" cy="140" r="4" fill="#F5B700" />
+                <g class="orbit-shuttle-a">
+                  <polygon points="14,0 -9,-8 -5,0 -9,8" fill="#FF4B4B" stroke="#F8FAFC" stroke-width="1.2" />
+                </g>
+                <g class="orbit-shuttle-b">
+                  <polygon points="11,0 -7,-6 -4,0 -7,6" fill="#F5B700" />
                 </g>
               </svg>
             </div>
-            <div class="kx-panel-foot">
-              <span class="kx-mono">SPREAD FIRST FOR EDITOR SAVE</span>
-              <span class="kx-mono kx-status-cyan">svg.createMotionPath()</span>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: AUTO LAYOUT FILTER & SHUFFLE (createLayout) -->
-    <section class="kx-section" id="layout-lab">
-      <div class="kx-container">
-        <div class="kx-section-head">
+    <!-- EXHIBITION 03: KINETIC VECTOR NEEDLE FIELD (75 STAGGERED NEEDLES) -->
+    <section class="kx-section" id="wave-field">
+      <div class="kx-wrap">
+        <div class="kx-bar-head">
           <div>
-            <span class="kx-tag">03 // CREATELAYOUT()</span>
-            <h2>Zero-FLIP Pattern Explorer</h2>
-            <p>Filter or shuffle all 7 built-in <code>kinetix-skill</code> scaffold templates with smooth <code>createLayout()</code> transitions.</p>
+            <span class="kx-tag">03 // STAGGER() VECTOR FIELD</span>
+            <h2>75-Needle Ripple</h2>
           </div>
-          <div class="kx-btn-group" role="tablist" aria-label="Filter animation patterns">
-            <button type="button" class="kx-chip-btn is-active" data-layout-filter="all">All (7)</button>
-            <button type="button" class="kx-chip-btn" data-layout-filter="motion">Motion</button>
-            <button type="button" class="kx-chip-btn" data-layout-filter="svg">SVG</button>
-            <button type="button" class="kx-chip-btn" data-layout-filter="interactive">Interactive</button>
-            <button type="button" class="kx-chip-btn kx-chip-btn--accent" id="layoutShuffleBtn">Shuffle</button>
+          <div class="kx-seg-mini">
+            <button type="button" class="kx-chip is-active" data-field-wave="center">CENTER</button>
+            <button type="button" class="kx-chip" data-field-wave="first">SWEEP</button>
+            <button type="button" class="kx-chip" data-field-wave="last">REVERSE</button>
           </div>
         </div>
-
-        <div class="kx-layout-grid" id="layoutGrid">
-          <article class="kx-card" data-layout-id="pat-logo" data-cat="motion">
-            <span class="kx-card-badge">MOTION</span>
-            <h3>logo-pop</h3>
-            <p>Final Result squash-and-stretch reveal with anticipation crouch, 360&deg; spin, center squish, and camera punch.</p>
-            <code>scaffold-animation.mjs logo-pop</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-hero" data-cat="motion">
-            <span class="kx-card-badge">MOTION</span>
-            <h3>hero-reveal</h3>
-            <p>Clip-masked editorial typography using <code>splitText()</code> wrapped inside a reduced-motion <code>createScope()</code>.</p>
-            <code>scaffold-animation.mjs hero-reveal</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-splash" data-cat="svg">
-            <span class="kx-card-badge kx-card-badge--cyan">SVG</span>
-            <h3>splash-doors</h3>
-            <p>Two-timeline blueprint intro &amp; sliding split doors exit with built-in Anime.js Editor guard.</p>
-            <code>scaffold-animation.mjs splash-doors</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-svg" data-cat="svg">
-            <span class="kx-card-badge kx-card-badge--cyan">SVG</span>
-            <h3>svg-draw</h3>
-            <p>Combined <code>svg.createDrawable()</code>, <code>svg.morphTo()</code>, and Editor-safe <code>createMotionPath()</code>.</p>
-            <code>scaffold-animation.mjs svg-draw</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-scroll" data-cat="interactive">
-            <span class="kx-card-badge kx-card-badge--gold">INTERACTIVE</span>
-            <h3>scroll-parallax</h3>
-            <p>Smoothed <code>onScroll(&#123; sync: 0.9 &#125;)</code> parallax paired with one-shot viewport section reveals.</p>
-            <code>scaffold-animation.mjs scroll-parallax</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-layout" data-cat="interactive">
-            <span class="kx-card-badge kx-card-badge--gold">INTERACTIVE</span>
-            <h3>layout-cards</h3>
-            <p>Reflow, enter, and exit DOM collections automatically via <code>createLayout()</code> + <code>layout.update()</code>.</p>
-            <code>scaffold-animation.mjs layout-cards</code>
-          </article>
-          <article class="kx-card" data-layout-id="pat-three" data-cat="motion">
-            <span class="kx-card-badge">3D / MOTION</span>
-            <h3>three-mesh</h3>
-            <p>Raw Three.js <code>Object3D</code> &amp; <code>getInstances()</code> choreography via <code>animejs/adapters/three</code>.</p>
-            <code>scaffold-animation.mjs three-mesh</code>
-          </article>
+        <div class="kx-field-stage">
+          <div class="kx-needle-grid" id="needleGrid" role="group" aria-label="Interactive 75-needle kinetic wave field"></div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 5: SCROLL-DRIVEN TELEMETRY (onScroll) -->
-    <section class="kx-section kx-scroll-section" id="scroll-lab">
-      <div class="kx-container">
-        <div class="kx-section-head">
-          <div>
-            <span class="kx-tag">04 // ONSCROLL() SCRUB</span>
-            <h2>Scroll-Linked Architecture</h2>
-            <p>Scroll through this section—three kinetic layers glide smoothly with <code>autoplay: onScroll(&#123; sync: 0.9 &#125;)</code>.</p>
-          </div>
+    <!-- EXHIBITION 04: SPRING TETHER GRAVITY + MINIMAL INSTALL DOCK -->
+    <section class="kx-section" id="physics-dock">
+      <div class="kx-wrap">
+        <div class="kx-bar-head">
+          <span class="kx-tag">04 // SPRING GRAVITY &amp; INSTALL</span>
+          <h2>Tactile Engine</h2>
         </div>
 
-        <div class="kx-scroll-stage">
-          <div class="kx-scroll-rail" aria-hidden="true">
-            <span class="kx-scroll-rail-fill"></span>
-          </div>
-          <div class="kx-scroll-plates">
-            <div class="kx-plate kx-plate--a">
-              <span class="kx-mono kx-status-red">LAYER 01</span>
-              <strong>Literal IDs Everywhere</strong>
-              <p>Every timeline, tween, setter, and layout gets a stable plain-English ID so Anime.js Editor SAVE writes back cleanly.</p>
-            </div>
-            <div class="kx-plate kx-plate--b">
-              <span class="kx-mono kx-status-gold">LAYER 02</span>
-              <strong>Strict Static Auditor</strong>
-              <p>Zero-dependency <code>audit-animejs.mjs</code> blocks legacy v3 syntax, missing <code>tl.init()</code>, and layout-thrashing properties.</p>
-            </div>
-            <div class="kx-plate kx-plate--c">
-              <span class="kx-mono kx-status-cyan">LAYER 03</span>
-              <strong>Dev-Only Editor, Clean Dist</strong>
-              <p>Visual timeline tuning in dev via <code>@animatorkit/editor/vite</code>; production ships pure tree-shaken Anime.js v5.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: PHYSICS DRAGGABLE + SCRAMBLE TEXT -->
-    <section class="kx-section" id="physics-lab">
-      <div class="kx-container">
-        <div class="kx-section-head">
-          <div>
-            <span class="kx-tag">05 // CREATEDRAGGABLE() + SCRAMBLETEXT()</span>
-            <h2>Spring Physics &amp; Kinetic CLI Decoder</h2>
-            <p>Drag and throw the puck inside the bounded track, or trigger a live <code>scrambleText()</code> decode.</p>
-          </div>
-        </div>
-
-        <div class="kx-two-col">
-          <!-- Draggable Track -->
-          <div class="kx-panel">
-            <div class="kx-panel-head">
-              <span class="kx-mono">SPRING DRAGGABLE TRACK</span>
-              <button type="button" class="kx-chip-btn" id="resetPuckBtn">Reset Center</button>
+        <div class="kx-split-bench">
+          <!-- Elastic Tether Draggable Puck -->
+          <div class="kx-stage-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-gold tabular-nums" id="dragCoords">X: 000 &middot; Y: 000</span>
+              <button type="button" class="kx-chip" id="resetPuckBtn">CENTER</button>
             </div>
             <div class="kx-drag-arena" id="dragArena">
-              <div class="kx-drag-grid-overlay" aria-hidden="true"></div>
-              <div class="kx-drag-puck" id="dragPuck" role="slider" tabindex="0" aria-label="Draggable spring puck">
+              <svg class="kx-tether-svg" viewBox="-220 -130 440 260" fill="none" aria-hidden="true">
+                <circle cx="0" cy="0" r="5" fill="#F5B700" />
+                <circle cx="0" cy="0" r="64" stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="3 6" />
+                <line id="tetherLine" x1="0" y1="0" x2="0" y2="0" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <div class="kx-drag-puck" id="dragPuck" role="slider" tabindex="0" aria-label="Spring draggable puck">
                 <span class="kx-puck-core"></span>
-                <span class="kx-mono">DRAG ME</span>
+                <span class="kx-mono">FLING</span>
               </div>
-            </div>
-            <div class="kx-panel-foot">
-              <span class="kx-mono">SNAP: 24px &middot; RELEASE: <code>spring(&#123; bounce: 0.35 &#125;)</code></span>
-              <span class="kx-mono kx-status-green tabular-nums" id="dragCoords">X: 0  Y: 0</span>
             </div>
           </div>
 
-          <!-- Scramble CLI Decoder -->
-          <div class="kx-panel kx-scramble-panel">
-            <div class="kx-panel-head">
-              <span class="kx-mono">SCRAMBLETEXT() DECODER</span>
-              <button type="button" class="kx-chip-btn" id="scrambleReplayBtn">Decode Command</button>
+          <!-- Ultra-Minimal CLI Install & Layout Filter Dock -->
+          <div class="kx-stage-box kx-install-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-green">0 ERRORS &middot; EDITOR READY</span>
+              <button type="button" class="kx-chip" id="scrambleReplayBtn">DECODE</button>
             </div>
-            <div class="kx-terminal">
-              <div class="kx-term-line"><span class="kx-term-prompt">$</span> <span id="scrambleCmd">npx skills add zalzdarkent/kinetix-skill</span></div>
-              <div class="kx-term-line kx-term-muted"><span class="kx-term-prompt">&gt;</span> <span id="scrambleStatus">Installing kinetix-motion &amp; kinetix-editor...</span></div>
-              <div class="kx-term-badges">
-                <span class="kx-badge-ok">AUDIT PASS</span>
-                <span class="kx-badge-ok">EDITOR READY</span>
-                <span class="kx-badge-ok">11/11 SELF-TESTS</span>
+            <div class="kx-install-body">
+              <div class="kx-cli-bar">
+                <span class="kx-term-prompt">$</span>
+                <code id="scrambleCmd">npx skills add zalzdarkent/kinetix-skill</code>
+                <button type="button" class="kx-copy-btn" id="copyInstallBtn" data-cmd="npx skills add zalzdarkent/kinetix-skill">COPY</button>
               </div>
-            </div>
-            <div class="kx-panel-foot">
-              <span class="kx-mono">WORKS IN ANTIGRAVITY &middot; CLAUDE CODE &middot; CURSOR</span>
-              <span class="kx-mono kx-status-gold">scrambleText()</span>
+              <div class="kx-status-line" id="scrambleStatus">kinetix-motion + kinetix-editor</div>
+
+              <!-- Compact createLayout() interactive pattern chips -->
+              <div class="kx-mini-layout-head">
+                <span class="kx-mono">CREATELAYOUT()</span>
+                <div class="kx-seg-mini">
+                  <button type="button" class="kx-chip is-active" data-layout-filter="all">ALL</button>
+                  <button type="button" class="kx-chip" data-layout-filter="motion">MOTION</button>
+                  <button type="button" class="kx-chip" data-layout-filter="svg">SVG</button>
+                  <button type="button" class="kx-chip" id="layoutShuffleBtn">&#8645;</button>
+                </div>
+              </div>
+              <div class="kx-pattern-pills" id="layoutGrid">
+                <span class="kx-pat-pill" data-layout-id="p1" data-cat="motion">logo-pop</span>
+                <span class="kx-pat-pill" data-layout-id="p2" data-cat="motion">hero-reveal</span>
+                <span class="kx-pat-pill" data-layout-id="p3" data-cat="svg">splash-doors</span>
+                <span class="kx-pat-pill" data-layout-id="p4" data-cat="svg">svg-draw</span>
+                <span class="kx-pat-pill" data-layout-id="p5" data-cat="motion">scroll-parallax</span>
+                <span class="kx-pat-pill" data-layout-id="p6" data-cat="motion">layout-cards</span>
+                <span class="kx-pat-pill" data-layout-id="p7" data-cat="svg">three-mesh</span>
+              </div>
             </div>
           </div>
         </div>
@@ -408,13 +407,11 @@
   </main>
 
   <footer class="kx-footer">
-    <div class="kx-container kx-footer-inner">
-      <div>
-        <strong>kinetix-skill</strong> &mdash; Unofficial community Agent Skills for Anime.js v5 &amp; Anime.js Editor.
-      </div>
+    <div class="kx-wrap kx-footer-inner">
+      <span class="kx-mono">KINETIX-SKILL &middot; UNOFFICIAL COMMUNITY SKILLS FOR ANIME.JS V5</span>
       <div class="kx-footer-links">
-        <a href="https://github.com/zalzdarkent/kinetix-skill" target="_blank" rel="noreferrer">GitHub Repo</a>
-        <a href="https://animejs.com" target="_blank" rel="noreferrer">Anime.js v5</a>
+        <a href="https://github.com/zalzdarkent/kinetix-skill" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://animejs.com" target="_blank" rel="noreferrer">Anime.js</a>
         <a href="https://saweria.co/zalzdarkent" target="_blank" rel="noreferrer">Saweria</a>
       </div>
     </div>

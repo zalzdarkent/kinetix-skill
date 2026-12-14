@@ -1,13 +1,10 @@
 // site/src/animations/hero.js
-// Hero choreography ("Final Result" squash-and-stretch + splitText + createAnimatable reticle)
-import { createTimeline, createAnimatable, svg, splitText, stagger, cubicBezier } from 'animejs';
+// 3-Layer Sculptural SVG Morph Totem + Final Result Squash-Stretch Wordmark + createAnimatable reticle
+import { animate, createTimeline, createAnimatable, svg, stagger, cubicBezier } from 'animejs';
 
 export function initHeroChoreography() {
-  const bpFrame = svg.createDrawable('.hero-bp-frame');
-  const bpAxis = svg.createDrawable('.hero-bp-axis');
-  const bpCorners = svg.createDrawable('.hero-bp-corner');
   const swoosh = svg.createDrawable('.hero-swoosh');
-  const leadSplit = splitText('.hero-lead-text', { words: { wrap: 'clip' }, chars: false });
+  const bpTicks = svg.createDrawable('.hero-bp-tick');
 
   const heroTl = createTimeline({
     id: 'Hero showcase intro',
@@ -16,35 +13,21 @@ export function initHeroChoreography() {
 
   heroTl
     .label('Frame', 0)
-    .add(bpFrame, {
-      id: 'Hero blueprint frame',
-      draw: ['0 0', '0 1'],
-      duration: 640,
-      ease: cubicBezier(0.22, 1, 0.36, 1),
-    }, 'Frame')
-    .add(bpAxis, {
-      id: 'Hero blueprint axes',
+    .add(bpTicks, {
+      id: 'Hero drafting ticks',
       draw: ['0 0', '0 1'],
       duration: 500,
-      delay: stagger(45),
       ease: 'out(3)',
-    }, 'Frame+=90')
-    .add(bpCorners, {
-      id: 'Hero gold corners',
-      draw: ['0 0', '0 1'],
-      duration: 380,
-      delay: stagger(40),
-      ease: 'out(3)',
-    }, 'Frame+=160')
+    }, 'Frame')
     .add('.hero-meta', {
-      id: 'Hero eyebrow reveal',
+      id: 'Hero micro tag',
       opacity: { from: 0, to: 1 },
       y: { from: -10, to: 0 },
-      duration: 420,
+      duration: 400,
       ease: 'out(3)',
-    }, 'Frame+=140')
+    }, 'Frame+=100')
 
-    .label('POP', 380)
+    .label('POP', 320)
     .add('.hero-cube', {
       id: 'Hero cube crouch',
       opacity: { from: 0, to: 1, duration: 90, ease: 'out(2)' },
@@ -98,7 +81,7 @@ export function initHeroChoreography() {
         { to: 1.18, duration: 170, delay: 20, ease: 'outQuad' },
         { to: 1, duration: 180, delay: 15, ease: 'outQuad' },
       ],
-    }, stagger(52, { from: 'center', start: 'POP' }))
+    }, stagger(50, { from: 'center', start: 'POP' }))
     .add('.hero-letter-center', {
       id: 'Hero center squish',
       scaleY: [
@@ -148,38 +131,91 @@ export function initHeroChoreography() {
         { to: 1, duration: 240, ease: 'outBack(2)' },
       ],
     }, 'PUNCH')
-
-    .label('Details', 'SWEEP+=120')
-    .add(leadSplit.words, {
-      id: 'Hero lead words',
-      y: { from: '115%', to: '0%' },
-      opacity: { from: 0, to: 1 },
-      duration: 460,
-      delay: stagger(18),
-      ease: cubicBezier(0.16, 1, 0.3, 1),
-    }, 'Details')
     .add('.hero-cta-group', {
-      id: 'Hero CTA buttons',
+      id: 'Hero morph dock reveal',
       y: { from: 16, to: 0 },
       opacity: { from: 0, to: 1 },
       duration: 420,
       ease: 'out(3)',
-    }, 'Details+=240')
-    .add('.hero-metric-item', {
-      id: 'Hero metric cards',
-      y: { from: 14, to: 0 },
-      opacity: { from: 0, to: 1 },
-      duration: 380,
-      delay: stagger(65),
-      ease: 'out(3)',
-    }, 'Details+=320');
+    }, 'SWEEP+=180');
 
   heroTl.init();
+
+  // Continuous ambient counter-rotation + orbiting satellite on hero totem
+  animate('.hero-morph-spin-outer', {
+    id: 'Hero totem outer spin',
+    rotate: { from: 0, to: 360 },
+    duration: 32000,
+    ease: 'linear',
+    loop: true,
+  });
+
+  animate('.hero-morph-spin-mid', {
+    id: 'Hero totem mid spin',
+    rotate: { from: 360, to: 0 },
+    duration: 24000,
+    ease: 'linear',
+    loop: true,
+  });
+
+  animate('.hero-satellite', {
+    ...svg.createMotionPath('#heroOrbitPath'),
+    id: 'Hero satellite orbit',
+    duration: 10000,
+    ease: 'linear',
+    loop: true,
+  });
+
+  // Interactive 3-layer SVG totem morphing (0=ORBIT, 1=STAR, 2=WAVE, 3=PRISM)
+  const morphBtns = document.querySelectorAll('[data-hero-morph]');
+  let activeShape = 0;
+  let autoCycleTimer = null;
+
+  const morphTotemTo = (index) => {
+    activeShape = index;
+    morphBtns.forEach((btn) => btn.classList.toggle('is-active', Number(btn.dataset.heroMorph) === index));
+
+    animate('#heroMorphOuter', {
+      id: 'Hero morph outer path',
+      d: svg.morphTo(`#hOuter${index}`),
+      duration: 900,
+      ease: 'outElastic(1.05, 0.72)',
+    });
+    animate('#heroMorphMid', {
+      id: 'Hero morph mid path',
+      d: svg.morphTo(`#hMid${index}`),
+      duration: 920,
+      delay: 70,
+      ease: 'outElastic(1.05, 0.72)',
+    });
+    animate('#heroMorphInner', {
+      id: 'Hero morph inner path',
+      d: svg.morphTo(`#hInner${index}`),
+      duration: 880,
+      delay: 140,
+      ease: 'outElastic(1.05, 0.72)',
+    });
+  };
+
+  morphBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (autoCycleTimer) {
+        clearInterval(autoCycleTimer);
+        autoCycleTimer = null;
+      }
+      morphTotemTo(Number(btn.dataset.heroMorph || 0));
+    });
+  });
+
+  autoCycleTimer = window.setInterval(() => {
+    morphTotemTo((activeShape + 1) % 4);
+  }, 3800);
 
   const replayBtn = document.getElementById('replayHeroBtn');
   if (replayBtn) {
     replayBtn.addEventListener('click', () => {
       heroTl.restart();
+      morphTotemTo((activeShape + 1) % 4);
     });
   }
 
@@ -187,9 +223,9 @@ export function initHeroChoreography() {
   const reticleEl = document.querySelector('.kx-reticle');
   if (reticleEl && window.matchMedia('(pointer: fine)').matches) {
     const reticle = createAnimatable(reticleEl, {
-      x: 220,
-      y: 220,
-      opacity: 250,
+      x: 200,
+      y: 200,
+      opacity: 220,
       ease: 'out(3)',
     });
     window.addEventListener('pointermove', (ev) => {

@@ -1,38 +1,35 @@
 // site/src/main.js
-// Entry point for KINETIX Showcase Landing Page — 100% Anime.js v5
+// Entry point for KINETIX Kinetic Exhibition — 100% Anime.js v5
 import { initHeroChoreography } from './animations/hero.js';
-import { initStaggerLab } from './animations/staggerLab.js';
-import { initSvgLab } from './animations/svgLab.js';
-import { initLayoutLab } from './animations/layoutLab.js';
 import { initScrollLab } from './animations/scrollLab.js';
+import { initSvgLab } from './animations/svgLab.js';
+import { initStaggerLab } from './animations/staggerLab.js';
 import { initPhysicsLab } from './animations/physicsLab.js';
+import { initLayoutLab } from './animations/layoutLab.js';
 
 const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Initialize copy install button
 const copyBtn = document.getElementById('copyInstallBtn');
-const copyLabel = document.getElementById('copyInstallLabel');
 if (copyBtn) {
   copyBtn.addEventListener('click', async () => {
     const cmd = copyBtn.dataset.cmd || 'npx skills add zalzdarkent/kinetix-skill';
     try {
       await navigator.clipboard.writeText(cmd);
-      if (copyLabel) copyLabel.textContent = 'Copied!';
+      copyBtn.textContent = 'COPIED';
       window.setTimeout(() => {
-        if (copyLabel) copyLabel.textContent = 'Copy';
-      }, 1600);
+        copyBtn.textContent = 'COPY';
+      }, 1500);
     } catch (_) {}
   });
 }
 
 if (!reducedMotion) {
   initHeroChoreography();
-  initStaggerLab();
-  initSvgLab();
-  initLayoutLab();
   initScrollLab();
+  initSvgLab();
+  initStaggerLab();
   initPhysicsLab();
+  initLayoutLab();
 } else {
-  // Ensure grid cells still render cleanly under prefers-reduced-motion
   initStaggerLab();
 }

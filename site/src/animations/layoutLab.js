@@ -1,5 +1,5 @@
 // site/src/animations/layoutLab.js
-// Automatic DOM filtering & shuffling via createLayout() (zero manual FLIP)
+// Compact createLayout() interactive pattern chip filtering & shuffling
 import { createLayout } from 'animejs';
 
 export function initLayoutLab() {
@@ -7,13 +7,13 @@ export function initLayoutLab() {
   if (!grid) return null;
 
   const layout = createLayout('#layoutGrid', {
-    id: 'Patterns grid layout',
-    children: ['.kx-card'],
-    duration: 420,
+    id: 'Pattern pills layout',
+    children: ['.kx-pat-pill'],
+    duration: 380,
     ease: 'out(3)',
     swapAt: { opacity: 1 },
-    enterFrom: { opacity: 0, transform: 'translateY(14px) scale(0.95)' },
-    leaveTo: { opacity: 0, transform: 'scale(0.94)' },
+    enterFrom: { opacity: 0, transform: 'translateY(10px) scale(0.94)' },
+    leaveTo: { opacity: 0, transform: 'scale(0.92)' },
   });
 
   const filterButtons = document.querySelectorAll('[data-layout-filter]');
@@ -22,11 +22,11 @@ export function initLayoutLab() {
       const cat = btn.dataset.layoutFilter;
       filterButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
       layout.update(() => {
-        grid.querySelectorAll('.kx-card').forEach((card) => {
-          const match = cat === 'all' || card.dataset.cat === cat;
-          card.classList.toggle('is-filtered-out', !match);
+        grid.querySelectorAll('.kx-pat-pill').forEach((pill) => {
+          const match = cat === 'all' || pill.dataset.cat === cat;
+          pill.classList.toggle('is-filtered-out', !match);
         });
-      }, { id: 'Patterns filter reflow' });
+      }, { id: 'Pattern pills filter' });
     });
   });
 
@@ -34,15 +34,15 @@ export function initLayoutLab() {
   if (shuffleBtn) {
     shuffleBtn.addEventListener('click', () => {
       layout.update(() => {
-        const cards = Array.from(grid.querySelectorAll('.kx-card'));
-        for (let i = cards.length - 1; i > 0; i--) {
+        const pills = Array.from(grid.querySelectorAll('.kx-pat-pill'));
+        for (let i = pills.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          const temp = cards[i];
-          cards[i] = cards[j];
-          cards[j] = temp;
+          const temp = pills[i];
+          pills[i] = pills[j];
+          pills[j] = temp;
         }
-        cards.forEach((c) => grid.appendChild(c));
-      }, { id: 'Patterns shuffle reflow' });
+        pills.forEach((p) => grid.appendChild(p));
+      }, { id: 'Pattern pills shuffle' });
     });
   }
 
