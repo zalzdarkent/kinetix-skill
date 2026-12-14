@@ -9,7 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "animejs": "^5.0.1"
+    "animejs": "^5.0.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@animatorkit/editor": "^1.1.0",

@@ -10,7 +10,7 @@
 **Unofficial community Agent Skills, verified API references, and zero-dependency CLI tools for web motion powered by [Anime.js v5](https://animejs.com) and [Anime.js Editor](https://animejs.com/editor) (`@animatorkit/editor`).**
 
 <p>
-  <a href="https://github.com/zalzdarkent/kinetix-skill/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-FF4B4B?style=flat-square&logo=github" alt="Release v0.1.0" /></a>
+  <a href="https://github.com/zalzdarkent/kinetix-skill/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-FF4B4B?style=flat-square&logo=github" alt="Release v0.2.0" /></a>
   <a href="https://animejs.com"><img src="https://img.shields.io/badge/Powered%20by-Anime.js%20v5.0%2B-F5B700?style=flat-square&logo=javascript&logoColor=0B1120" alt="Powered by Anime.js v5.0+" /></a>
   <a href="https://animejs.com/editor"><img src="https://img.shields.io/badge/Editor-%40animatorkit%2Feditor-38BDF8?style=flat-square" alt="Anime.js Editor" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node-%3E%3D18-4ADE80?style=flat-square&logo=node.js&logoColor=0B1120" alt="Node >= 18" /></a>

@@ -1,8 +1,11 @@
 // site/src/main.js
-// Entry point for KINETIX Kinetic Exhibition — 100% Anime.js v5
+// Entry point for KINETIX Kinetic Exhibition — 100% Anime.js v5 + Three.js Adapter
+import { initThreeHero } from './animations/threeHero.js';
 import { initHeroChoreography } from './animations/hero.js';
 import { initScrollLab } from './animations/scrollLab.js';
 import { initSvgLab } from './animations/svgLab.js';
+import { initParticleLab } from './animations/particleLab.js';
+import { initCurveLab } from './animations/curveLab.js';
 import { initStaggerLab } from './animations/staggerLab.js';
 import { initPhysicsLab } from './animations/physicsLab.js';
 import { initLayoutLab } from './animations/layoutLab.js';
@@ -24,9 +27,14 @@ if (copyBtn) {
 }
 
 if (!reducedMotion) {
-  initHeroChoreography();
+  const threeHero = initThreeHero();
+  initHeroChoreography((mode) => {
+    if (threeHero) threeHero.playFormation(mode);
+  });
   initScrollLab();
   initSvgLab();
+  initParticleLab();
+  initCurveLab();
   initStaggerLab();
   initPhysicsLab();
   initLayoutLab();

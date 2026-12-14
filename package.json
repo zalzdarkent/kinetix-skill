@@ -1,6 +1,6 @@
 {
   "name": "kinetix-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial community Agent Skills, verified API references, and zero-dependency CLI scripts for Anime.js v5 and Anime.js Editor (@animatorkit/editor).",
   "private": true,
   "type": "module",

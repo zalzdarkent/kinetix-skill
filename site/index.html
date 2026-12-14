@@ -22,13 +22,14 @@
       <a href="#hero" class="kx-brand">
         <span class="kx-brand-mark" aria-hidden="true"></span>
         <span>KINETIX</span>
-        <span class="kx-ver tabular-nums">v0.1</span>
+        <span class="kx-ver tabular-nums">v0.2</span>
       </a>
       <nav class="kx-nav" aria-label="Exhibition chapters">
         <a href="#scroll-theater">01 SCROLL</a>
         <a href="#morph-bench">02 MORPH</a>
-        <a href="#wave-field">03 FIELD</a>
-        <a href="#physics-dock">04 GRAVITY</a>
+        <a href="#engine-lab">03 ENGINE</a>
+        <a href="#wave-field">04 FIELD</a>
+        <a href="#physics-dock">05 GRAVITY</a>
       </nav>
       <div class="kx-header-actions">
         <a class="kx-pill-link" href="https://github.com/zalzdarkent/kinetix-skill" target="_blank" rel="noreferrer">GitHub</a>
@@ -38,8 +39,9 @@
   </header>
 
   <main>
-    <!-- EXHIBITION 00: FULL-VIEWPORT HERO WITH 3-LAYER SCULPTURAL SVG MORPH ENGINE -->
+    <!-- EXHIBITION 00: FULL-VIEWPORT HERO WITH 3D INSTANCEDMESH + 3-LAYER SCULPTURAL SVG MORPH -->
     <section class="kx-hero" id="hero">
+      <canvas id="hero3dCanvas" class="kx-hero-3d" aria-hidden="true"></canvas>
       <!-- 3-Layer Sculptural Morph Totem (640x640, morphs continuously & interactively) -->
       <div class="kx-hero-totem" aria-hidden="true">
         <svg class="kx-totem-svg" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -318,12 +320,64 @@
       </div>
     </section>
 
-    <!-- EXHIBITION 03: KINETIC VECTOR NEEDLE FIELD (75 STAGGERED NEEDLES) -->
+    <!-- EXHIBITION 03: GENERATIVE PARTICLE ENGINE + LIVE CURVE VISUALIZER -->
+    <section class="kx-section" id="engine-lab">
+      <div class="kx-wrap">
+        <div class="kx-bar-head">
+          <div>
+            <span class="kx-tag">03 // CANVAS ENGINE &amp; CURVES</span>
+            <h2>Particles &amp; Easing</h2>
+          </div>
+        </div>
+
+        <div class="kx-split-bench">
+          <!-- Left: 160-Particle Generative Canvas 2D Engine -->
+          <div class="kx-stage-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-cyan" id="particleModeLabel">SCATTER</span>
+              <div class="kx-seg-mini">
+                <button type="button" class="kx-chip is-active" data-particle-mode="scatter">SCATTER</button>
+                <button type="button" class="kx-chip" data-particle-mode="matrix">MATRIX</button>
+                <button type="button" class="kx-chip" data-particle-mode="ring">RING</button>
+              </div>
+            </div>
+            <div class="kx-particle-wrap">
+              <canvas id="particleCanvas" aria-label="Interactive 160-particle generative canvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Right: Live Easing & Spring Mathematical Curve Plotter -->
+          <div class="kx-stage-box">
+            <div class="kx-stage-top">
+              <span class="kx-mono kx-status-gold" id="curveActiveLabel">spring({ bounce: 0.42 })</span>
+              <div class="kx-seg-mini">
+                <button type="button" class="kx-chip is-active" data-curve-preset="spring">SPRING</button>
+                <button type="button" class="kx-chip" data-curve-preset="bezier">BEZIER</button>
+                <button type="button" class="kx-chip" data-curve-preset="elastic">ELASTIC</button>
+                <button type="button" class="kx-chip" data-curve-preset="steps">STEPS</button>
+                <button type="button" class="kx-chip" data-curve-preset="irregular">IRREGULAR</button>
+              </div>
+            </div>
+            <div class="kx-canvas-pad">
+              <svg viewBox="0 0 400 240" fill="none" class="kx-bench-svg" aria-label="Easing curve visualizer">
+                <line x1="24" y1="45" x2="376" y2="45" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 5" />
+                <line x1="24" y1="190" x2="376" y2="190" stroke="rgba(148,163,184,0.22)" />
+                <line x1="24" y1="220" x2="376" y2="220" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+                <path id="curvePath" d="M24 190 L376 45" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                <circle id="curveRunnerDot" cx="24" cy="220" r="7" fill="#FF4B4B" stroke="#F8FAFC" stroke-width="1.5" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXHIBITION 04: KINETIC VECTOR NEEDLE FIELD (75 STAGGERED NEEDLES) -->
     <section class="kx-section" id="wave-field">
       <div class="kx-wrap">
         <div class="kx-bar-head">
           <div>
-            <span class="kx-tag">03 // STAGGER() VECTOR FIELD</span>
+            <span class="kx-tag">04 // STAGGER() VECTOR FIELD</span>
             <h2>75-Needle Ripple</h2>
           </div>
           <div class="kx-seg-mini">
@@ -338,11 +392,11 @@
       </div>
     </section>
 
-    <!-- EXHIBITION 04: SPRING TETHER GRAVITY + MINIMAL INSTALL DOCK -->
+    <!-- EXHIBITION 05: SPRING TETHER GRAVITY + MINIMAL INSTALL DOCK -->
     <section class="kx-section" id="physics-dock">
       <div class="kx-wrap">
         <div class="kx-bar-head">
-          <span class="kx-tag">04 // SPRING GRAVITY &amp; INSTALL</span>
+          <span class="kx-tag">05 // SPRING GRAVITY &amp; INSTALL</span>
           <h2>Tactile Engine</h2>
         </div>
 

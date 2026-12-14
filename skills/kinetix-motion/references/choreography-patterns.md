@@ -213,3 +213,59 @@ animate('.vehicle', {
 - **Play while visible**: `sync: 'play pause'` (default)
 - **Smoothed scrub**: `sync: 0.9` with `ease: 'linear'`
 - Always put `onScroll({ id: '...', ... })` inline inside `autoplay:`.
+
+---
+
+## 7. Three.js `InstancedMesh` Wave (`animejs/adapters/three`)
+Animate hundreds of 3D instances in a single draw call while keeping every track editable in Anime.js Editor:
+```js
+import 'animejs/adapters/three';
+import { getInstances, commitChanges } from 'animejs/adapters/three';
+import { animate, stagger } from 'animejs';
+
+instancedMesh.name = 'Monolith grid';
+const instances = getInstances(instancedMesh);
+
+animate(instances, {
+  id: 'Monolith wave',
+  y: [
+    { from: 0, to: 1.4, duration: 600, ease: 'out(3)' },
+    { to: 0, duration: 750, ease: 'inOut(2)' },
+  ],
+  rotateY: { from: 0, to: 90, duration: 1350, ease: 'inOut(2)' },
+  delay: stagger(28, { grid: [12, 12], from: 'center' }),
+  loop: true,
+  onUpdate: () => commitChanges(instancedMesh),
+});
+```
+
+---
+
+## 8. Generative Canvas 2D Particle Engine (`createTimer` + `utils.random`)
+Animate plain JS particle objects with deterministic seeded randomness (`utils.random({ min, max, perTarget: true, seed })`) and render at 60fps with `createTimer`:
+```js
+import { animate, createTimer, stagger, utils } from 'animejs';
+
+const particles = Array.from({ length: 120 }, () => ({ x: 0, y: 0, r: 2, alpha: 0.8 }));
+
+animate(particles, {
+  id: 'Particles scatter',
+  x: utils.random({ min: -240, max: 240, perTarget: true, seed: 7 }),
+  y: utils.random({ min: -140, max: 140, perTarget: true, seed: 13 }),
+  duration: 1200,
+  delay: stagger(6),
+  ease: 'outElastic(1.1, 0.7)',
+});
+
+createTimer({
+  onUpdate: () => {
+    // Draw particles onto 2D canvas context
+  },
+});
+```
+
+---
+
+## 9. Live Easing & Spring Curve Visualizer
+Sample any Anime.js easing function (`spring()`, `cubicBezier()`, `steps()`, `irregular()`, `'outElastic(1.4, 0.5)'`) directly via `eases` or calling the returned easing function `fn(t)` for `t` in `[0..1]` to plot real-time SVG paths.
+

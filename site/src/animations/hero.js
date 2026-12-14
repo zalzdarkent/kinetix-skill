@@ -2,7 +2,7 @@
 // 3-Layer Sculptural SVG Morph Totem + Final Result Squash-Stretch Wordmark + createAnimatable reticle
 import { animate, createTimeline, createAnimatable, svg, stagger, cubicBezier } from 'animejs';
 
-export function initHeroChoreography() {
+export function initHeroChoreography(onMorphChange) {
   const swoosh = svg.createDrawable('.hero-swoosh');
   const bpTicks = svg.createDrawable('.hero-bp-tick');
 
@@ -195,6 +195,10 @@ export function initHeroChoreography() {
       delay: 140,
       ease: 'outElastic(1.05, 0.72)',
     });
+
+    if (typeof onMorphChange === 'function') {
+      onMorphChange(index);
+    }
   };
 
   morphBtns.forEach((btn) => {

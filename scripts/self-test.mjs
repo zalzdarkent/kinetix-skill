@@ -48,7 +48,11 @@ for (const skill of ['kinetix-motion', 'kinetix-editor']) {
 // 2. Test scaffold-animation.mjs across every pattern and audit every generated file with --strict
 const workDir = mkdtempSync(join(tmpdir(), 'animejs-skill-test-'));
 try {
-  const patterns = ['hero-reveal', 'logo-pop', 'splash-doors', 'svg-draw', 'scroll-parallax', 'layout-cards', 'three-mesh'];
+  const patterns = [
+    'hero-reveal', 'logo-pop', 'splash-doors', 'svg-draw', 'scroll-parallax',
+    'layout-cards', 'three-mesh', 'three-instanced-wave', 'canvas-particles',
+    'scroll-cinema', 'easing-visualizer',
+  ];
   for (const pat of patterns) {
     test(`scaffold + strict audit (${pat})`, () => {
       const outFile = join(workDir, `${pat}.js`);

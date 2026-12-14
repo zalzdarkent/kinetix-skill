@@ -172,6 +172,16 @@ svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):
   overflow: hidden;
 }
 
+.kx-hero-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.62;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .kx-hero-totem {
   position: absolute;
   inset: 0;
@@ -179,6 +189,7 @@ svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  z-index: 1;
 }
 
 .kx-totem-svg {
@@ -518,6 +529,20 @@ svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):
   max-width: 400px;
   height: auto;
   overflow: visible;
+}
+
+.kx-particle-wrap {
+  width: 100%;
+  height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.06), transparent 68%);
+  cursor: crosshair;
+}
+
+#particleCanvas {
+  display: block;
 }
 
 /* EXHIBITION 03: 75-NEEDLE VECTOR WAVE FIELD */

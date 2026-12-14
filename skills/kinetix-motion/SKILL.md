@@ -42,8 +42,8 @@ Write clean, modular **Anime.js v5** animations that hold 60fps, respect `prefer
      ```bash
      node ./scripts/scaffold-animation.mjs <pattern> --out <file.js>
      ```
-     Available patterns: `hero-reveal`, `splash-doors`, `logo-pop`, `svg-draw`, `scroll-parallax`, `layout-cards`, `three-mesh`.
-   - Give every `animate()`, `createTimeline()`, `tl.add()`, `tl.set()`, `utils.set()`, and `createLayout()` a unique plain-English literal `id` (e.g. `'Hero title rise'`), explicit `{ from, to }` endpoints where start pose matters, and end every timeline with `tl.init()`.
+     Available patterns: `hero-reveal`, `splash-doors`, `logo-pop`, `svg-draw`, `scroll-parallax`, `layout-cards`, `three-mesh`, `three-instanced-wave`, `canvas-particles`, `scroll-cinema`, `easing-visualizer`.
+   - **Motion Craft Bar (Anti-Basic)**: Avoid single-shape or opacity-only demos. Combine at least **two coordinated motion layers** (e.g. primary hero/3D `InstancedMesh` + secondary `svg.createDrawable()`/`morphTo()` + ambient `createTimer()` or `onScroll()` depth), use explicit `{ from, to }` endpoints, and end every timeline with `tl.init()`.
    - For multi-beat choreography recipes (including squash-and-stretch logo reveals, sliding doors, SVG drawables, and Three.js), read [references/choreography-patterns.md](./references/choreography-patterns.md).
 4. **Enforce performance, SVG pivots & accessibility**
    - Read [references/performance-a11y.md](./references/performance-a11y.md) before finalizing complex scenes.
