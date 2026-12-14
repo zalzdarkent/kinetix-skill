@@ -19,9 +19,6 @@
 </p>
 
 <p>
-  <a href="https://www.buymeacoffee.com/zalzdarkent">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" />
-  </a>
   <a href="https://saweria.co/zalzdarkent">
     <img src="https://img.shields.io/badge/Saweria-FAAD14?style=for-the-badge&logo=ko-fi&logoColor=000000" alt="Support on Saweria" />
   </a>
@@ -29,22 +26,10 @@
 
 <p>
   <a href="#-live-motion-showcase">Showcase</a> &bull;
-  <a href="#-quick-install">Quick Install</a> &bull;
-  <a href="#-included-skills">Skills</a> &bull;
-  <a href="#-cli-scripts-zero-dependencies">CLI Scripts</a> &bull;
-  <a href="#-workflow-architecture">Workflow</a> &bull;
-  <a href="#-support-this-project">Support</a>
+  <a href="#-quick-install">Quick Install</a>
 </p>
 
 </div>
-
----
-
-## Why This Skill Exists
-
-Most AI coding agents still hallucinate **legacy Anime.js v3** syntax (`anime({ targets: ... })`, `anime.timeline()`, `anime.stagger()`), forget `tl.init()`, animate layout-thrashing CSS properties, or write dynamic function values that break **Anime.js Editor's SAVE** button.
-
-**`kinetix-skill`** fixes all of that out of the box—teaching your coding agent (**Antigravity**, **Claude Code**, **Cursor**, **Codex**, and any Open Agent Skills host) the complete **Anime.js v5** modular API plus executable scripts to **setup, scaffold, audit, and verify** animations automatically.
 
 ---
 
@@ -90,18 +75,19 @@ cp -r /tmp/kinetix-skill/skills/kinetix-editor ~/.agents/skills/
 
 ---
 
-## 📦 Included Skills
+<details>
+<summary><strong>📦 Included Skills &amp; CLI Scripts</strong></summary>
+
+<br />
+
+### Included Skills
 
 | Skill | Entry | What Your Agent Learns |
 | :--- | :--- | :--- |
 | **`kinetix-motion`** | [`skills/kinetix-motion/SKILL.md`](./skills/kinetix-motion/SKILL.md) | Full **Anime.js v5** modular ESM API (`animate`, `createTimeline`, `createTimer`, `createAnimatable`, `createDraggable`, `createLayout`, `createScope`, `onScroll`, `waapi`, `svg`, `splitText`, `scrambleText`, `spring`, `stagger`, `Three.js` adapter), 60fps compositor discipline, SVG pivot rules, `prefers-reduced-motion`, and Vite `dist/` bundling for PHP/static servers. |
 | **`kinetix-editor`** | [`skills/kinetix-editor/SKILL.md`](./skills/kinetix-editor/SKILL.md) | Authoring rules for **`@animatorkit/editor`** & **Editor Kit** (literal IDs, inline factories, `tl.init()`, `utils.set()` configs, reactive accessors, Three.js gizmo), dev-only Vite plugin vs PHP/custom server docked mode, `editor.config.json`, and `SAVE → build → reload` verification. |
 
----
-
-## 🛠 CLI Scripts (Zero Dependencies)
-
-All scripts run directly on **Node.js >= 18** with **zero npm dependencies**:
+### CLI Scripts (Zero Dependencies, Node >= 18)
 
 | Script | Description |
 | :--- | :--- |
@@ -111,38 +97,26 @@ All scripts run directly on **Node.js >= 18** with **zero npm dependencies**:
 | [`setup-editor.mjs`](./skills/kinetix-editor/scripts/setup-editor.mjs) | Configures `@animatorkit/editor` for Vite or non-Vite/PHP servers with narrow `editor.config.json` scan roots and dev-only docked boot snippets. |
 | [`check-editor-ready.mjs`](./skills/kinetix-editor/scripts/check-editor-ready.mjs) | Pre-flight readiness gate checking installed versions, Free vs Editor Kit edition, `dist/` exclusion, save server wiring, and static source audit. |
 
-<details>
-<summary><strong>See CLI Usage & Real Output Examples</strong></summary>
-
 ```bash
-# 1. Scaffold a "Final Result" squash-and-stretch logo timeline
+# Scaffold a "Final Result" squash-and-stretch logo timeline
 node skills/kinetix-motion/scripts/scaffold-animation.mjs logo-pop --out src/logo-reveal.js
 
-# 2. Audit your animation files strictly (JSON output supported via --json)
+# Audit your animation files strictly (JSON output supported via --json)
 node skills/kinetix-motion/scripts/audit-animejs.mjs src/ --strict
 
-# 3. Verify Anime.js Editor readiness on any project
+# Verify Anime.js Editor readiness on any project
 node skills/kinetix-editor/scripts/check-editor-ready.mjs /path/to/your-project
-```
 
-Example output from `check-editor-ready.mjs`:
-```text
-Anime.js Editor Readiness Check — /path/to/your-project
-  [PASS] animejs: animejs ^5.0.1
-  [PASS] @animatorkit/editor: ^1.1.0 (Free edition)
-  [PASS] scan.roots: 1 source file(s) matched (assets/js/splash.js)
-  [PASS] dist-exclusion: Generated output folders excluded cleanly.
-  [PASS] save-server: Configured via npm script "editor": "animejs-editor serve"
-  [PASS] source-audit: 0 errors, 0 warnings across 2 unique top-level id(s).
-
-Result: READY
+# Run the built-in self-test suite
+npm test
 ```
 
 </details>
 
----
+<details>
+<summary><strong>🧭 Workflow Architecture &amp; Free vs. Editor Kit</strong></summary>
 
-## 🧭 Workflow Architecture
+<br />
 
 ```mermaid
 flowchart LR
@@ -152,10 +126,6 @@ flowchart LR
     D -->|Writes clean source| B
     C --> E["5. Production Build<br/>vite build → dist/ (Zero Editor Code)"]
 ```
-
----
-
-## 🎛 Free Editor vs. Editor Kit
 
 | Capability | Free (`@animatorkit/editor`) | Editor Kit (`@animatorkit/editor-kit`) |
 | :--- | :---: | :---: |
@@ -168,38 +138,12 @@ flowchart LR
 
 > Get Editor Kit at [animejs.com/animatorkit](https://animejs.com/animatorkit).
 
----
-
-## 🧪 Self-Test Suite
-
-Verify all skill frontmatter, relative links, all 7 scaffold templates, broken-code detection rules, and PHP setup/readiness flows:
-
-```bash
-npm test
-```
-
----
-
-## 💖 Support This Project
-
-If **`kinetix-skill`** saves you time or helps your AI agent ship cleaner web animations, consider supporting its development:
-
-<p>
-  <a href="https://www.buymeacoffee.com/zalzdarkent">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=000000" alt="Buy Me a Coffee" />
-  </a>
-  <a href="https://saweria.co/zalzdarkent">
-    <img src="https://img.shields.io/badge/Saweria-FAAD14?style=for-the-badge&logo=ko-fi&logoColor=000000" alt="Support on Saweria" />
-  </a>
-</p>
-
-- ⭐ **Star this repository** on GitHub so other developers & AI engineers can discover it.
-- 🐛 **Open an issue or PR** — see [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+</details>
 
 ---
 
 ## 📄 Disclaimer & License
 
 - **Unofficial Community Project**: `kinetix-skill` is an independent, community-built Agent Skills toolkit created for developers using **Anime.js v5** and **Anime.js Editor**. It is **not affiliated with, sponsored by, or endorsed by** Anime.js or Julian Garnier. All trademarks belong to their respective owners.
-- **License**: This repository (skills, references, templates, and CLI scripts) is released under the **[MIT License](./LICENSE)**.
-- **Third-Party Packages**: **Anime.js** is MIT licensed; **`@animatorkit/editor`** is governed by the official Anime.js Editor License (this repository never bundles, copies, or redistributes the editor package).
+- **License**: Released under the **[MIT License](./LICENSE)**. See [CONTRIBUTING.md](./CONTRIBUTING.md) to contribute.
+- **Support**: <a href="https://saweria.co/zalzdarkent">Saweria</a> &bull; ⭐ Star this repo if it helps you!
